@@ -23,45 +23,48 @@ Designed to overcome provider fragmentation and unstable third-party video hosts
 
 ```mermaid
 flowchart TD
-    subgraph MobileClient["📱 Mobile Client (React Native • Expo 57)"]
-        UI["Expo Router (File-based Routing)"]
-        List["Shopify FlashList (60 FPS Native Lists)"]
-        Cache["TanStack React Query v5 (Optimistic State)"]
-        Player["Expo Video / Audio Player Engine"]
-        Bio["Biometric Auth (FaceID / Fingerprint)"]
+    subgraph Client["Mobile Client (React Native / Expo 57)"]
+        UI["Expo Router & Shopify FlashList"]
+        Cache["TanStack React Query v5"]
+        Player["Expo Video Engine"]
+        Bio["Biometrics (Local Authentication)"]
     end
 
-    subgraph RealTime["⚡ Real-Time Engine (Socket.io)"]
-        Sync["Room State Machine (Play / Pause / Seek Sync)"]
-        Chat["Low-Latency Watch Party In-Room Chat"]
-        DM["Direct Messaging & Social Presence"]
+    subgraph RealTimeEngine["Real-Time Engine (Socket.io)"]
+        Sync["Room State Machine (Play/Pause/Seek)"]
+        Chat["Watch Party In-Room Chat"]
+        DM["Direct Messaging & Presence"]
     end
 
-    subgraph APIGateway["🛡️ API Gateway (Express 5 & Helmet)"]
-        Auth["JWT Auth (Bcrypt, Refresh Tokens)"]
+    subgraph Backend["API Gateway & Services (Express 5)"]
+        Auth["JWT Auth & Security (Helmet, Bcrypt)"]
         Catalog["Catalog Aggregator & Search"]
-        Social["Social Graph (Friends, Activity Feed, Watchlists)"]
-        Cron["Node-Cron Trending Media Worker"]
+        Social["Social Graph & Feed"]
+        Cron["Trending Media Worker (Node-Cron)"]
     end
 
-    subgraph StreamEngine["🕵️ Headless Stream Extractor Pipeline"]
+    subgraph Extractors["Headless Stream Extractor Pipeline"]
         Puppeteer["Puppeteer Extra (Stealth Plugin)"]
-        Adblock["Adblocker Engine (Resource Dropper)"]
+        Adblock["Adblocker Engine"]
         Fallback["Multi-Provider Fallback Resolver"]
-        Subs["OpenSubtitles API + In-Memory Zip Parser"]
+        Subs["OpenSubtitles API & Zip Parser"]
     end
 
-    subgraph StorageLayer["💾 Persistence & Delivery Infrastructure"]
+    subgraph Storage["Persistence & Infrastructure"]
         MongoDB[("MongoDB Atlas (Mongoose 9)")]
-        Cloudinary["Cloudinary Media CDN (Jimp Optimization)"]
-        Push["Expo Server SDK (Native Push Notifications)"]
+        Cloudinary["Cloudinary Media CDN"]
+        Push["Expo Server SDK (Push Notifications)"]
     end
 
-    MobileClient <-->|REST API (HTTPS)| APIGateway
-    MobileClient <-->|WebSockets (WSS)| RealTime
-    APIGateway --> StreamEngine
-    APIGateway <--> StorageLayer
-    RealTime <--> StorageLayer
+    UI -->|"REST API (HTTPS)"| Auth
+    Player <-->|"WebSockets (WSS)"| Sync
+    Auth -->|"Stream Resolution"| Puppeteer
+    Puppeteer --> Fallback
+    Puppeteer --> Subs
+    Auth --> MongoDB
+    Sync --> MongoDB
+    Auth --> Cloudinary
+    Auth --> Push
 ```
 
 ---
