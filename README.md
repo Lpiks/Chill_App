@@ -132,7 +132,7 @@ Chill_App/
 | `POST` | `/api/auth/login` | Authenticate and issue JSON Web Token (JWT) | No |
 | `GET` | `/api/browsing/trending` | Fetch trending movies & series (Cron-cached) | Yes |
 | `GET` | `/api/browsing/search` | Search titles with genre, year, and rating filters | Yes |
-| `POST` | `/api/stream/resolve` | Trigger Puppeteer stealth extractor for direct stream URL | Yes |
+| `POST` | `/api/stream/resolve` | Resolve dynamic HLS/DASH media manifests and adaptive bitrates via headless engine | Yes |
 | `GET` | `/api/subtitles/:id` | Fetch and unpack WebVTT subtitles via OpenSubtitles | Yes |
 | `POST` | `/api/party/create` | Instantiate a new real-time Watch Party room | Yes |
 | `GET` | `/api/progress` | Fetch user playback timestamp & resume positions | Yes |
